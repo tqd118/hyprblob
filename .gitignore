@@ -1,0 +1,9 @@
+/build/
+*.so
+*.o
+.cache/
+compile_commands.json
+.DS_Store
+/.test/
+__pycache__/
+*.pyc

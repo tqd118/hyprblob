@@ -1,0 +1,54 @@
+-- hyprblob: example settings for the Hyprland 0.57 Lua config.
+-- All values shown are the defaults; every key is optional.
+--
+-- Load the plugin the way you load any other plugin (hyprpm, or `hyprctl plugin load /path/hyprblob.so`
+-- once the session is up). The block below only takes effect once the plugin is loaded, hence the guard.
+
+if hl.plugin and hl.plugin.hyprblob then
+  hl.config({
+    plugin = {
+      hyprblob = {
+        enabled = true,
+
+        -- look
+        fill_color = 0xffffffff, -- 0xAARRGGBB
+        stroke_color = 0xf01e1e1e, -- 0xAARRGGBB
+        stroke_width = 1.0, -- logical px, drawn inside the edge
+        radius = 7, -- logical px (outer edge) => 14 px circle
+
+        -- motion
+        max_stretch = 3.5, -- upper bound of the long-axis factor
+        sensitivity = 1.0, -- extra stretch per 1000 px/s of smoothed speed
+        squash = 1.2, -- bounce squash after a stop: 1 = plain spring, more = flatter
+        thinning = 0.05, -- 0 keeps the width while stretched, 1 keeps the area (thin needle)
+        drop = 1.0, -- 0 = ellipse, 1 = teardrop (full head, tapered tail)
+        taper = 1.0, -- tail radius = width / stretch^taper
+        smoothing = 60, -- ms, time constant of the velocity smoothing
+        stiffness = 600, -- spring stiffness (k)
+        damping = 18, -- spring damping (c); 18 => a single small overshoot
+
+        -- shapes
+        shapes = true, -- follow the requested cursor shape; false = always the plain blob
+        layer_crosshair = true, -- slurp's nameless image cursor on layer "selection" -> crosshair
+        morph_stiffness = 420, -- spring stiffness of the shape parameters (transition ~135 ms)
+        morph_damping = 25, -- spring damping (25: ~10% overshoot; 2*sqrt(stiffness) is critical)
+        wait_period = 1600, -- ms per cycle of the `wait` shape
+        progress_period = 1200, -- ms per revolution of the `progress` shape
+
+        -- click
+        click_strength = 0.25, -- 0 disables; fraction the circle shrinks by
+        click_duration = 140, -- ms
+      },
+    },
+  })
+end
+
+-- on the fly (instant; disabled = the stock cursor is back at once)
+hl.bind("SUPER + B", function() hl.plugin.hyprblob.toggle() end)
+-- also: hl.plugin.hyprblob.enable() / .disable() / .enabled()
+-- and from a shell: hyprctl hyprblob toggle|on|off|status
+
+-- debug: force a shape by name, "auto" gives control back to the applications
+-- hl.plugin.hyprblob.shape("ew-resize")
+-- hl.plugin.hyprblob.shape("auto")
+-- from a shell: hyprctl hyprblob shape not-allowed | hyprctl hyprblob shape auto

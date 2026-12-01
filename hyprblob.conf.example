@@ -1,0 +1,46 @@
+# hyprblob: example settings for the Hyprland hyprlang config.
+# All values shown are the defaults; every key is optional.
+#
+# Load the plugin after the session is up, for example:
+#   exec-once = hyprctl plugin load /path/to/hyprblob.so
+# This block only takes effect once the plugin is loaded (hyprblob reloads
+# the config on load).
+
+plugin {
+  hyprblob {
+    enabled = true
+
+    # look
+    fill_color = 0xffffffff    # 0xAARRGGBB
+    stroke_color = 0xf01e1e1e  # 0xAARRGGBB
+    stroke_width = 1.0         # logical px, drawn inside the edge
+    radius = 7                 # logical px (outer edge) => 14 px circle
+
+    # motion
+    max_stretch = 3.5   # upper bound of the long-axis factor
+    sensitivity = 1.0   # extra stretch per 1000 px/s of smoothed speed
+    squash = 1.2        # bounce squash after a stop: 1 = plain spring, more = flatter
+    thinning = 0.05     # 0 keeps the width while stretched, 1 keeps the area
+    drop = 1.0          # 0 = ellipse, 1 = teardrop (full head, tapered tail)
+    taper = 1.0         # tail radius = width / stretch^taper
+    smoothing = 60      # ms, time constant of the velocity smoothing
+    stiffness = 600     # spring stiffness (k)
+    damping = 18        # spring damping (c); 18 => a single small overshoot
+
+    # shapes
+    shapes = true             # follow the requested cursor shape; false = always the plain blob
+    layer_crosshair = true    # slurp's nameless image cursor on layer "selection" -> crosshair
+    morph_stiffness = 420     # spring stiffness of the shape parameters (transition ~135 ms)
+    morph_damping = 25        # spring damping (~10% overshoot; 2*sqrt(stiffness) is critical)
+    wait_period = 1600        # ms per cycle of the wait shape
+    progress_period = 1200    # ms per revolution of the progress shape
+
+    # click
+    click_strength = 0.25     # 0 disables; fraction the circle shrinks by
+    click_duration = 140      # ms
+  }
+}
+
+# bind = SUPER, B, exec, hyprctl hyprblob toggle
+# also: hyprctl hyprblob on|off|status
+# debug: hyprctl hyprblob shape ew-resize    (or "auto" to give control back)

@@ -1,0 +1,12 @@
+[repository]
+name = "hyprblob"
+
+[hyprblob]
+description = "Elastic blob cursor: a blob that stretches along the motion, springs back and flows between cursor shapes."
+authors = ["tqd118"]
+version = "0.3.0"
+output = "build/hyprblob.so"
+build = [
+  "cmake --no-warn-unused-cli -DCMAKE_BUILD_TYPE:STRING=Release -S . -B build",
+  "cmake --build build --config Release --target hyprblob -j`nproc 2>/dev/null || getconf _NPROCESSORS_CONF`",
+]
